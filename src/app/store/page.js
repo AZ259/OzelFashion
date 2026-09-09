@@ -2,10 +2,12 @@
 
 import React, { useState } from 'react';
 import { useCart } from '@/context/CartContext';
+import { SHOP_CONFIG } from '@/config/shop';
 
 const PRODUCTS = [
   {
     id: 1,
+    slug: 'asoke-trench',
     title: 'Asoke Trench',
     category: 'Outerwear',
     fabric: 'Asò-òkè',
@@ -17,6 +19,7 @@ const PRODUCTS = [
   },
   {
     id: 2,
+    slug: 'eko-cargo-set',
     title: 'Eko Cargo Set',
     category: 'Streetwear',
     fabric: 'Adirẹ Cotton',
@@ -28,6 +31,7 @@ const PRODUCTS = [
   },
   {
     id: 3,
+    slug: 'lekki-two-piece',
     title: 'Lekki Two-Piece',
     category: 'Tailoring',
     fabric: 'Silk Blends',
@@ -39,6 +43,7 @@ const PRODUCTS = [
   },
   {
     id: 4,
+    slug: 'agbada-kaftan',
     title: 'Agbada Kaftan',
     category: 'Tailoring',
     fabric: 'Silk Blends',
@@ -50,6 +55,7 @@ const PRODUCTS = [
   },
   {
     id: 5,
+    slug: 'iya-wrap-coat',
     title: 'Iya Wrap Coat',
     category: 'Outerwear',
     fabric: 'Asò-òkè',
@@ -61,6 +67,7 @@ const PRODUCTS = [
   },
   {
     id: 6,
+    slug: 'buba-silk-blouse',
     title: 'Buba Silk Blouse',
     category: 'Evening Wear',
     fabric: 'Silk Blends',
@@ -72,6 +79,7 @@ const PRODUCTS = [
   },
   {
     id: 7,
+    slug: 'lagos-street-hoodie',
     title: 'Lagos Street Hoodie',
     category: 'Streetwear',
     fabric: 'Adirẹ Cotton',
@@ -83,6 +91,7 @@ const PRODUCTS = [
   },
   {
     id: 8,
+    slug: 'indigo-denim-jacket',
     title: 'Indigo Denim Jacket',
     category: 'Outerwear',
     fabric: 'Adirẹ Cotton',
@@ -94,6 +103,7 @@ const PRODUCTS = [
   },
   {
     id: 9,
+    slug: 'adire-slip-gown',
     title: 'Adire Slip Gown',
     category: 'Evening Wear',
     fabric: 'Adirẹ Cotton',
@@ -144,14 +154,51 @@ export default function Store() {
 
   return (
     <div>
-      {/* Page Header */}
+      {/* Page Header with shop.ozelfashion Boutique referral */}
       <section className="store-page-header">
         <div className="container">
-          <span className="uppercase-label">Ready-Made Edit</span>
-          <h1 className="serif-title store-page-title">All Creations</h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: '10px', fontSize: '0.9rem', maxWidth: '600px' }}>
-            Discover our rotation of structured streetwear sets and ready-made couture, cut from hand-loomed Asò-òkè, organic indigo dye, and sandwashed silk.
-          </p>
+          <div className="store-header-flex">
+            <div>
+              <span className="uppercase-label">Atelier Ready-Made & Lookbook</span>
+              <h1 className="serif-title store-page-title">Curated Edit</h1>
+              <p style={{ color: 'var(--text-secondary)', marginTop: '12px', fontSize: '0.9rem', maxWidth: '620px', lineHeight: 1.6 }}>
+                Explore our rotation of structured outerwear, contemporary tailoring, and artisanal streetwear. 
+                For instant checkout, live inventory, and personal order tracking, visit our official boutique at{' '}
+                <a href={SHOP_CONFIG.baseUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-gold)', textDecoration: 'underline' }}>
+                  shop.ozelfashion.com
+                </a>.
+              </p>
+            </div>
+
+            {/* Referral Card */}
+            <div className="store-boutique-cta-card">
+              <span className="boutique-badge">Official Online Store</span>
+              <h3 className="boutique-title">shop.ozelfashion.com</h3>
+              <p className="boutique-desc">
+                Live drops, international express shipping, customer account management, and instant card/crypto checkout.
+              </p>
+              <div className="boutique-btn-row">
+                <a 
+                  href={SHOP_CONFIG.baseUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="btn-primary"
+                  style={{ fontSize: '0.75rem', padding: '10px 18px', textDecoration: 'none' }}
+                >
+                  Enter Boutique ↗
+                </a>
+                <a 
+                  href={SHOP_CONFIG.accountUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="btn-secondary"
+                  style={{ fontSize: '0.75rem', padding: '10px 18px', textDecoration: 'none' }}
+                >
+                  My Account ↗
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -205,6 +252,23 @@ export default function Store() {
                   );
                 })}
               </ul>
+            </div>
+
+            {/* Quick Link to shop.ozelfashion */}
+            <div style={{ padding: '20px', background: 'var(--bg-secondary)', border: '1px solid var(--border-light)', borderRadius: '4px' }}>
+              <span className="uppercase-label" style={{ fontSize: '0.65rem' }}>Account Concierge</span>
+              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '8px', marginBottom: '14px' }}>
+                Need to view previous orders or update delivery addresses?
+              </p>
+              <a 
+                href={SHOP_CONFIG.accountUrl} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="gold-text"
+                style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}
+              >
+                Sign In to Account ↗
+              </a>
             </div>
           </aside>
 
@@ -315,18 +379,32 @@ export default function Store() {
 
               {/* Atelier Details */}
               <div className="modal-detail-row" style={{ borderBottom: '1px solid var(--border-light)' }}>
-                <h4 className="detail-row-title">Atelier Dispatch</h4>
+                <h4 className="detail-row-title">Atelier Dispatch & Checkout</h4>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                   <li style={{ marginBottom: '6px' }}>📍 Built at our creative workshop in Lekki, Lagos.</li>
                   <li style={{ marginBottom: '6px' }}>✈️ Shipped worldwide in 5-7 business days.</li>
+                  <li style={{ marginBottom: '6px' }}>🔒 Checkout and tracking powered by <strong>shop.ozelfashion.com</strong>.</li>
                   <li>🔄 Ready-made exchange eligible within 14 days of dispatch.</li>
                 </ul>
               </div>
 
-              {/* Action button */}
-              <div className="modal-action-row">
-                <button className="btn-primary modal-add-cart-btn" onClick={handleAddToCartClick}>
-                  Add to Curation
+              {/* Action buttons */}
+              <div className="modal-action-row" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <a
+                  href={SHOP_CONFIG.getProductUrl(activeProduct.slug)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                  style={{ textAlign: 'center', textDecoration: 'none', display: 'block', width: '100%', padding: '14px 20px' }}
+                >
+                  Purchase on shop.ozelfashion ↗
+                </a>
+                <button 
+                  className="btn-secondary" 
+                  onClick={handleAddToCartClick}
+                  style={{ width: '100%', padding: '12px 20px', fontSize: '0.75rem' }}
+                >
+                  Add to Lookbook Bag
                 </button>
               </div>
             </div>

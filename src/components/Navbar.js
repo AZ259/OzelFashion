@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 
+import { SHOP_CONFIG } from '@/config/shop';
+
 export default function Navbar() {
   const pathname = usePathname();
   const {
@@ -71,13 +73,15 @@ export default function Navbar() {
               </Link>
             </li>
             <li>
-              <Link
-                href="/store"
-                className={`nav-item-link ${pathname === '/store' ? 'active' : ''}`}
+              <a
+                href={SHOP_CONFIG.baseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-item-link"
                 onClick={closeMobileMenu}
               >
                 Store
-              </Link>
+              </a>
             </li>
             <li>
               <Link
@@ -119,6 +123,22 @@ export default function Navbar() {
 
           {/* Actions */}
           <div className="nav-actions">
+            {/* Customer Account on shop.ozelfashion */}
+            <a
+              href={SHOP_CONFIG.accountUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-account-btn"
+              title="Customer Account & Order Management (shop.ozelfashion)"
+              aria-label="Customer Account on shop.ozelfashion"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span className="nav-account-label">Account</span>
+            </a>
+
             {/* Currency Selector */}
             <div 
               className="currency-toggle"
@@ -130,10 +150,16 @@ export default function Navbar() {
             </div>
 
             {/* Cart Trigger */}
-            <button className="nav-cart-btn" onClick={toggleCart} aria-label="Open Shopping Cart">
+            <a
+              href={SHOP_CONFIG.cartUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-cart-btn"
+              aria-label="Go to Shopping Cart"
+            >
               Cart
               {cartCount > 0 && <span className="cart-count-badge">{cartCount}</span>}
-            </button>
+            </a>
           </div>
         </div>
       </header>
@@ -158,9 +184,9 @@ export default function Navbar() {
                 <p style={{ fontSize: '0.8rem', marginTop: '10px', color: 'var(--text-muted)' }}>
                   Browse our ready-made edit to curate your collection.
                 </p>
-                <Link href="/store" onClick={toggleCart} className="btn-primary" style={{ marginTop: '25px', padding: '10px 20px', fontSize: '0.75rem' }}>
+                <a href={SHOP_CONFIG.baseUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ marginTop: '25px', padding: '10px 20px', fontSize: '0.75rem' }}>
                   Explore Collection
-                </Link>
+                </a>
               </div>
             ) : (
               cart.map((item) => (
@@ -218,12 +244,18 @@ export default function Navbar() {
                 <span>Subtotal</span>
                 <span className="gold-text">{formatPrice(cartSubtotal)}</span>
               </div>
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '20px', fontStyle: 'italic' }}>
-                Shipping and taxes calculated at checkout. Curated pieces ship from Lagos.
+              <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '14px', fontStyle: 'italic' }}>
+                Orders and account histories are processed securely via <a href={SHOP_CONFIG.baseUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-gold)', textDecoration: 'underline' }}>shop.ozelfashion.com</a>.
               </p>
-              <button className="btn-primary checkout-btn" onClick={handleCheckout}>
-                Proceed to Checkout
-              </button>
+              <a 
+                href={SHOP_CONFIG.cartUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="btn-primary checkout-btn"
+                style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}
+              >
+                Checkout on shop.ozelfashion ↗
+              </a>
             </div>
           )}
         </div>

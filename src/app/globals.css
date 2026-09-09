@@ -297,7 +297,34 @@ button {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
+}
+
+.nav-account-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.nav-account-btn:hover {
+  color: var(--accent-gold);
+  border-color: rgba(201, 162, 39, 0.35);
+  background: rgba(201, 162, 39, 0.06);
+}
+
+@media (max-width: 640px) {
+  .nav-account-label {
+    display: none;
+  }
 }
 
 .currency-toggle {
@@ -1111,6 +1138,65 @@ button {
   padding: 140px 0 60px 0;
   border-bottom: 1px solid var(--border-light);
   background-color: var(--bg-secondary);
+}
+
+.store-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+@media (max-width: 960px) {
+  .store-header-flex {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+
+.store-boutique-cta-card {
+  background: rgba(22, 22, 26, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 6px;
+  padding: 24px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.boutique-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--accent-gold);
+  background: rgba(201, 162, 39, 0.12);
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+.boutique-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.boutique-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.boutique-btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .store-page-title {

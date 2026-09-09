@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SHOP_CONFIG } from '@/config/shop';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -40,18 +41,44 @@ export default function Footer() {
             <h4 className="footer-col-title">Shop</h4>
             <ul className="footer-links-list">
               <li>
-                <Link href="/store" className="footer-link">
-                  Store Catalog
-                </Link>
+                <a 
+                  href={SHOP_CONFIG.baseUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="footer-link"
+                  style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+                >
+                  <span>Online Boutique</span>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--accent-gold)' }}>↗</span>
+                </a>
+              </li>
+              <li>
+                <a 
+                  href={SHOP_CONFIG.accountUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="footer-link"
+                  style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+                >
+                  <span>Account & Orders</span>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--accent-gold)' }}>↗</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SHOP_CONFIG.baseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link"
+                  style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+                >
+                  <span>Atelier Lookbook</span>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--accent-gold)' }}>↗</span>
+                </a>
               </li>
               <li>
                 <Link href="/custom" className="footer-link">
                   Custom Silhouette
-                </Link>
-              </li>
-              <li>
-                <Link href="/custom" className="footer-link">
-                  Atelier Registry
                 </Link>
               </li>
               <li>

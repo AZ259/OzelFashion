@@ -9,21 +9,48 @@ export default function Contact() {
     topic: 'Design Commission',
     message: ''
   });
-  
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
-      alert('Please fill out all required fields.');
+      setError('Please fill out all required fields.');
       return;
     }
-    setIsSubmitted(true);
+    setIsLoading(true);
+    setError('');
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/info@ozelfashion.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          'Full Name': formData.name,
+          'Email': formData.email,
+          'Topic': formData.topic,
+          'Message': formData.message,
+          '_subject': 'New Digital Inquiry — OZÉL Fashion',
+          '_captcha': 'false',
+          '_template': 'table'
+        })
+      });
+      const data = await res.json();
+      if (data.success === 'true' || data.success === true) {
+        setIsSubmitted(true);
+      } else {
+        setError('Something went wrong. Please try again or email us directly.');
+      }
+    } catch {
+      setError('Network error. Please check your connection and try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -137,10 +164,10 @@ export default function Contact() {
 
                 <div className="input-field-group">
                   <label className="input-label-tag">Full Name *</label>
-                  <input 
-                    type="text" 
-                    name="name" 
-                    required 
+                  <input
+                    type="text"
+                    name="name"
+                    required
                     placeholder="e.g. Richard Adebayo"
                     className="custom-input-box"
                     value={formData.name}
@@ -150,10 +177,10 @@ export default function Contact() {
 
                 <div className="input-field-group">
                   <label className="input-label-tag">Email Address *</label>
-                  <input 
-                    type="email" 
-                    name="email" 
-                    required 
+                  <input
+                    type="email"
+                    name="email"
+                    required
                     placeholder="e.g. adebayo@luxury.com"
                     className="custom-input-box"
                     value={formData.email}
@@ -163,8 +190,8 @@ export default function Contact() {
 
                 <div className="input-field-group">
                   <label className="input-label-tag">Topic of Inquiry</label>
-                  <select 
-                    name="topic" 
+                  <select
+                    name="topic"
                     className="custom-select-box"
                     value={formData.topic}
                     onChange={handleInputChange}
@@ -178,10 +205,10 @@ export default function Contact() {
 
                 <div className="input-field-group">
                   <label className="input-label-tag">Message / Request Detail *</label>
-                  <textarea 
-                    name="message" 
-                    required 
-                    rows="6" 
+                  <textarea
+                    name="message"
+                    required
+                    rows="6"
                     placeholder="Detail your request here. Specify order numbers or product titles if applicable..."
                     className="custom-textarea-box"
                     value={formData.message}
@@ -189,8 +216,17 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '10px' }}>
-                  Send Message
+                {error && (
+                  <p style={{ color: '#e05252', fontSize: '0.85rem', marginBottom: '10px' }}>{error}</p>
+                )}
+
+                <button
+                  type="submit"
+                  className="btn-primary"
+                  style={{ width: '100%', marginTop: '10px', opacity: isLoading ? 0.7 : 1 }}
+                  disabled={isLoading}
+                >
+                  {isLoading ? 'Sending…' : 'Send Message'}
                 </button>
               </form>
             ) : (

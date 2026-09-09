@@ -62,16 +62,93 @@ export default function Custom() {
     setIsFormSubmitted(true);
   };
 
-  const handleBookingSubmit = () => {
-    if (!selectedTime) {
-      alert('Please select an appointment time slot.');
-      return;
-    }
-    setIsConsultationBooked(true);
-  };
+  const [isFormLoading, setIsFormLoading] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [isApptLoading, setIsApptLoading] = useState(false);
+  const [apptError, setApptError] = useState('');
 
   const selectedDayName = DAYS.find((d) => d.id === selectedDay)?.name;
   const selectedDayDate = DAYS.find((d) => d.id === selectedDay)?.date;
+
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.fullName || !formData.email || !formData.height) {
+      setFormError('Please fill out the required client profile and height details.');
+      return;
+    }
+    setIsFormLoading(true);
+    setFormError('');
+    const selectedFabricName = FABRIC_OPTIONS.find(f => f.id === formData.fabric)?.name || formData.fabric;
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/info@ozelfashion.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          'Full Name': formData.fullName,
+          'Email': formData.email,
+          'Phone': formData.phone || 'Not provided',
+          'Occasion': formData.occasion,
+          'Height (cm)': formData.height,
+          'Chest (in)': formData.chest || '-',
+          'Waist (in)': formData.waist || '-',
+          'Hips (in)': formData.hips || '-',
+          'Shoulder (in)': formData.shoulder || '-',
+          'Sleeve (in)': formData.sleeve || '-',
+          'Fabric Selection': selectedFabricName,
+          'Design Notes': formData.details || 'None',
+          'Reference URL': formData.referenceUrl || 'None',
+          '_subject': 'New Client Silhouette Profile — OZÉL Fashion',
+          '_captcha': 'false',
+          '_template': 'table'
+        })
+      });
+      const data = await res.json();
+      if (data.success === 'true' || data.success === true) {
+        setIsFormSubmitted(true);
+      } else {
+        setFormError('Something went wrong. Please try again.');
+      }
+    } catch {
+      setFormError('Network error. Please check your connection and try again.');
+    } finally {
+      setIsFormLoading(false);
+    }
+  };
+
+  const handleBookingSubmit = async () => {
+    if (!selectedTime) {
+      setApptError('Please select an appointment time slot.');
+      return;
+    }
+    setIsApptLoading(true);
+    setApptError('');
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/info@ozelfashion.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          'Consultation Type': bookingType,
+          'Day': `${selectedDayName} ${selectedDayDate}`,
+          'Time Slot': selectedTime,
+          'Client Name': formData.fullName || 'Not provided',
+          'Client Email': formData.email || 'Not provided',
+          '_subject': 'New Appointment Request — OZÉL Fashion',
+          '_captcha': 'false',
+          '_template': 'table'
+        })
+      });
+      const data = await res.json();
+      if (data.success === 'true' || data.success === true) {
+        setIsConsultationBooked(true);
+      } else {
+        setApptError('Something went wrong. Please try again.');
+      }
+    } catch {
+      setApptError('Network error. Please check your connection and try again.');
+    } finally {
+      setIsApptLoading(false);
+    }
+  };
 
   return (
     <div>
@@ -94,6 +171,8 @@ export default function Custom() {
           <div>
             {!isFormSubmitted ? (
               <form className="custom-form-wrapper" onSubmit={handleFormSubmit}>
+                {/* Hidden fabric input syncs click-based selection */}
+                <input type="hidden" name="fabric" value={formData.fabric} />
                 <h3 className="serif-title custom-form-section-title">Client Silhouette Profile</h3>
                 
                 <div className="form-group-row">
@@ -265,8 +344,16 @@ export default function Custom() {
                   />
                 </div>
 
-                <button type="submit" className="btn-primary custom-form-submit">
-                  Submit Curation Request
+                {formError && (
+                  <p style={{ color: '#e05252', fontSize: '0.85rem', marginBottom: '10px' }}>{formError}</p>
+                )}
+                <button
+                  type="submit"
+                  className="btn-primary custom-form-submit"
+                  disabled={isFormLoading}
+                  style={{ opacity: isFormLoading ? 0.7 : 1 }}
+                >
+                  {isFormLoading ? 'Submitting…' : 'Submit Curation Request'}
                 </button>
               </form>
             ) : (
@@ -366,8 +453,16 @@ export default function Custom() {
                   ))}
                 </div>
 
-                <button className="btn-primary book-consult-action" onClick={handleBookingSubmit}>
-                  Confirm Appointment
+                {apptError && (
+                  <p style={{ color: '#e05252', fontSize: '0.85rem', marginBottom: '10px' }}>{apptError}</p>
+                )}
+                <button
+                  className="btn-primary book-consult-action"
+                  onClick={handleBookingSubmit}
+                  disabled={isApptLoading}
+                  style={{ opacity: isApptLoading ? 0.7 : 1 }}
+                >
+                  {isApptLoading ? 'Confirming…' : 'Confirm Appointment'}
                 </button>
               </div>
             ) : (

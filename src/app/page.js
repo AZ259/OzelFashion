@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { SHOP_CONFIG } from '@/config/shop';
 
 const FABRIC_OPTIONS = [
   { id: 'asoke', name: 'Traditional Asò-òkè', origin: 'Iseyin hand-loom' },
@@ -26,6 +27,8 @@ function CustomRequestModal({ isOpen, onClose }) {
     referenceUrl: ''
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -36,13 +39,49 @@ function CustomRequestModal({ isOpen, onClose }) {
     setFormData((prev) => ({ ...prev, fabric: fabricId }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.fullName || !formData.email || !formData.height) {
-      alert('Please fill out the required client profile and height details.');
+      setError('Please fill out the required client profile and height details.');
       return;
     }
-    setIsSubmitted(true);
+    setIsLoading(true);
+    setError('');
+    const selectedFabricName = FABRIC_OPTIONS.find(f => f.id === formData.fabric)?.name || formData.fabric;
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/info@ozelfashion.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          'Full Name': formData.fullName,
+          'Email': formData.email,
+          'Phone': formData.phone || 'Not provided',
+          'Occasion': formData.occasion,
+          'Height (cm)': formData.height,
+          'Chest (in)': formData.chest || '-',
+          'Waist (in)': formData.waist || '-',
+          'Hips (in)': formData.hips || '-',
+          'Shoulder (in)': formData.shoulder || '-',
+          'Sleeve (in)': formData.sleeve || '-',
+          'Fabric': selectedFabricName,
+          'Design Notes': formData.details || 'None',
+          'Reference URL': formData.referenceUrl || 'None',
+          '_subject': 'New Bespoke Request — OZÉL Fashion',
+          '_captcha': 'false',
+          '_template': 'table'
+        })
+      });
+      const data = await res.json();
+      if (data.success === 'true' || data.success === true) {
+        setIsSubmitted(true);
+      } else {
+        setError('Something went wrong. Please try again.');
+      }
+    } catch {
+      setError('Network error. Please check your connection and try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const resetForm = () => {
@@ -76,7 +115,12 @@ function CustomRequestModal({ isOpen, onClose }) {
         </button>
 
         {!isSubmitted ? (
-          <form onSubmit={handleSubmit} style={{ padding: '48px' }}>
+          <form
+            onSubmit={handleSubmit}
+            style={{ padding: '48px' }}
+          >
+            {/* Sync fabric card click to hidden field */}
+            <input type="hidden" name="Fabric Selection" value={formData.fabric} />
             <span className="uppercase-label">Bespoke Registry</span>
             <h2 className="serif-title" style={{ fontSize: '2rem', marginTop: '10px', marginBottom: '8px' }}>
               Request Custom Design
@@ -254,8 +298,16 @@ function CustomRequestModal({ isOpen, onClose }) {
               />
             </div>
 
-            <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '6px' }}>
-              Submit Custom Request
+            {error && (
+              <p style={{ color: '#e05252', fontSize: '0.85rem', marginBottom: '10px' }}>{error}</p>
+            )}
+            <button
+              type="submit"
+              className="btn-primary"
+              style={{ width: '100%', marginTop: '6px', opacity: isLoading ? 0.7 : 1 }}
+              disabled={isLoading}
+            >
+              {isLoading ? 'Submitting…' : 'Submit Custom Request'}
             </button>
           </form>
         ) : (
@@ -310,9 +362,9 @@ export default function Home() {
               Merging raw streetwear energy with traditional Yoruba heritage and couture craftsmanship — designed in Lagos, built for the world.
             </p>
             <div className="hero-btn-row">
-              <Link href="/store" className="btn-primary">
+              <a href={SHOP_CONFIG.baseUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
                 Shop Collection
-              </Link>
+              </a>
               <button
                 type="button"
                 className="btn-secondary"
@@ -353,9 +405,9 @@ export default function Home() {
             <p className="promo-panel-desc">
               A rotating drop of finished outerwear, tactical tailoring, and streetwear sets — available for direct purchase in Naira or Dollars.
             </p>
-            <Link href="/store" className="btn-primary">
+            <a href={SHOP_CONFIG.baseUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
               Shop Ready-Made
-            </Link>
+            </a>
           </div>
         </div>
 
@@ -386,7 +438,7 @@ export default function Home() {
             <p className="craft-p">
               We source and construct garments from hand-loomed traditional Yoruba Asò-òkè fabric from Iseyin, organic indigo-dyed Adirẹ cottons from Abeokuta, and sandwashed silks.
             </p>
-            
+
             <div className="craft-highlights">
               <div className="craft-hl-item">
                 <h4 className="craft-hl-title">Asò-òkè loom</h4>
@@ -398,7 +450,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          
+
           <div className="craft-visual-showcase">
             <div className="craft-image-placeholder" style={{ backgroundImage: 'url(/images/hero.png)' }}></div>
             <div className="craft-overlay-tag">
