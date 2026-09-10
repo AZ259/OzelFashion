@@ -53,15 +53,6 @@ export default function Custom() {
     setFormData((prev) => ({ ...prev, fabric: fabricId }));
   };
 
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.email || !formData.height) {
-      alert('Please fill out the required client profile and height details.');
-      return;
-    }
-    setIsFormSubmitted(true);
-  };
-
   const [isFormLoading, setIsFormLoading] = useState(false);
   const [formError, setFormError] = useState('');
   const [isApptLoading, setIsApptLoading] = useState(false);
